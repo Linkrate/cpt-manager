@@ -1,8 +1,8 @@
 <?php
 
-namespace K6\CPT\Field;
-use K6\CPT\MetaType;
-use K6\CPT\Field;
+namespace LINKRATE\CPT\Field;
+use LINKRATE\CPT\MetaType;
+use LINKRATE\CPT\Field;
 
 /**
  * HTML5 URL field.

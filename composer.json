@@ -1,5 +1,5 @@
 {
-  "name": "k6/cpt-manager",
+  "name": "linkrate/cpt-manager",
   "description": "Generic, reusable OOP CPT manager for WordPress (with enum-based field definitions).",
   "type": "library",
   "license": "MIT",
@@ -8,7 +8,7 @@
   },
   "autoload": {
     "psr-4": {
-      "K6\\CPT\\": "src/"
+      "LINKRATE\\CPT\\": "src/"
     }
   }
 }

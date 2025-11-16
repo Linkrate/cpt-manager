@@ -1,6 +1,6 @@
 <?php
 
-namespace K6\CPT;
+namespace LINKRATE\CPT;
 
 /**
  * Options describing how the CPT behaves in the editor and meta box UI.

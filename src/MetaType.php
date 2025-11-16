@@ -1,6 +1,6 @@
 <?php
 
-namespace K6\CPT;
+namespace LINKRATE\CPT;
 
 /**
  * Enum representing supported meta value types for WordPress register_post_meta().

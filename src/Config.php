@@ -1,6 +1,6 @@
 <?php
 
-namespace K6\CPT;
+namespace LINKRATE\CPT;
 
 /**
  * Configuration object describing a custom post type.
