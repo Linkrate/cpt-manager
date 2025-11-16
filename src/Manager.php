@@ -208,64 +208,7 @@ class Manager
             echo '<p style="margin-bottom:16px;">';
             echo '<label for="' . esc_attr($key) . '"><strong>' . esc_html($field->label) . '</strong></label><br>';
 
-            $attr_html = '';
-            foreach ($field->attributes as $attr_key => $attr_value) {
-                $attr_html .= sprintf(
-                    ' %s="%s"',
-                    esc_attr($attr_key),
-                    esc_attr($attr_value)
-                );
-            }
-
-            switch ($field->type) {
-                case FieldType::TEXTAREA:
-                    printf(
-                        '<textarea id="%1$s" name="%1$s" rows="4" style="width:100%%;"%3$s>%2$s</textarea>',
-                        esc_attr($key),
-                        esc_textarea($value),
-                        $attr_html
-                    );
-                    break;
-
-                case FieldType::NUMBER:
-                case FieldType::DATE:
-                case FieldType::URL:
-                case FieldType::EMAIL:
-                case FieldType::TEXT:
-                    printf(
-                        '<input type="%4$s" id="%1$s" name="%1$s" value="%2$s" style="width:100%%;"%3$s>',
-                        esc_attr($key),
-                        esc_attr($value),
-                        $attr_html,
-                        esc_attr($field->type->value)
-                    );
-                    break;
-
-                case FieldType::SELECT:
-                    echo '<select id="' . esc_attr($key) . '" name="' . esc_attr($key) . '"' . $attr_html . '>';
-                    if (is_array($field->options)) {
-                        foreach ($field->options as $opt_value => $opt_label) {
-                            printf(
-                                '<option value="%s"%s>%s</option>',
-                                esc_attr($opt_value),
-                                selected($value, $opt_value, false),
-                                esc_html($opt_label)
-                            );
-                        }
-                    }
-                    echo '</select>';
-                    break;
-
-                case FieldType::CHECKBOX:
-                    printf(
-                        '<label><input type="checkbox" id="%1$s" name="%1$s" value="1"%2$s %3$s> %4$s</label>',
-                        esc_attr($key),
-                        checked($value, '1', false),
-                        $attr_html,
-                        esc_html($field->checkbox_label ?? '')
-                    );
-                    break;
-            }
+            echo $field->renderInput($key, $value);
 
             if ($field->description) {
                 echo '<br><small>' . esc_html($field->description) . '</small>';
@@ -285,7 +228,7 @@ class Manager
      * @param int $post_id ID of the post being saved.
      * @return void
      */
-    public function save_post(int $post_id): void
+     public function save_post(int $post_id): void
     {
         if (
             !isset($_POST[$this->options->meta_box_id . '_nonce']) ||
@@ -310,24 +253,16 @@ class Manager
                 continue;
             }
 
-            $key = $field->key;
+            $raw = $field->extractRawValueFromRequest($_POST);
 
-            if ($field->type === FieldType::CHECKBOX) {
-                $raw_value = isset($_POST[$key]) ? '1' : '0';
-            } else {
-                if (!isset($_POST[$key])) {
-                    continue;
-                }
-                $raw_value = $_POST[$key];
+            // null means: ignore / do not update
+            if ($raw === null) {
+                continue;
             }
 
-            if ($field->sanitize_callback) {
-                $sanitized = call_user_func($field->sanitize_callback, $raw_value);
-            } else {
-                $sanitized = $this->default_sanitize($raw_value, $field->type);
-            }
+            $sanitized = $field->sanitize($raw);
 
-            update_post_meta($post_id, $key, $sanitized);
+            update_post_meta($post_id, $field->key, $sanitized);
         }
     }
 
