@@ -195,7 +195,7 @@ class Manager
             $this->options->meta_box_id . '_nonce'
         );
 
-        echo '<div class="k6-generic-cpt-fields">';
+        echo '<div class="linkrate-generic-cpt-fields">';
 
         foreach ($this->fields as $field) {
             if (!$field instanceof Field) {

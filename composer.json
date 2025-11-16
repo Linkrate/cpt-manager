@@ -1,6 +1,7 @@
 {
   "name": "linkrate/cpt-manager",
   "description": "Generic, reusable OOP CPT manager for WordPress (with enum-based field definitions).",
+  "version": "0.1.0",
   "type": "library",
   "license": "MIT",
   "require": {
