@@ -267,27 +267,6 @@ class Manager
     }
 
     /**
-     * Default sanitization logic used when no custom sanitizer is defined on a field.
-     *
-     * @param mixed     $value Raw value from $_POST.
-     * @param FieldType $type  Field type to determine sanitization strategy.
-     * @return mixed Sanitized value.
-     */
-    protected function default_sanitize(mixed $value, FieldType $type): mixed
-    {
-        return match ($type) {
-            FieldType::EMAIL    => sanitize_email($value),
-            FieldType::URL      => esc_url_raw($value),
-            FieldType::NUMBER   => is_numeric($value) ? $value + 0 : 0,
-            FieldType::TEXTAREA => sanitize_textarea_field($value),
-            FieldType::DATE,
-            FieldType::TEXT     => sanitize_text_field($value),
-            FieldType::SELECT,
-            FieldType::CHECKBOX => sanitize_text_field($value),
-        };
-    }
-
-    /**
      * Remove the default "Custom Fields" meta box for this CPT.
      *
      * This method is hooked into 'add_meta_boxes' when hide_custom_fields_metabox is enabled.
